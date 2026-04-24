@@ -6,7 +6,6 @@ import {FundMe} from "../src/FundMe.sol";
 import {MockV3Aggregator} from "../test/mock/MockV3Aggregator.sol";
 
 contract HelperConfig is Script {
-
     struct NetworkConfig {
         address priceFeed;
     }
@@ -36,7 +35,7 @@ contract HelperConfig is Script {
         return sepoliaConfig;
     }
 
-        function getEthConfig() public pure returns (NetworkConfig memory) {
+    function getEthConfig() public pure returns (NetworkConfig memory) {
         NetworkConfig memory ethConfig = NetworkConfig({
             priceFeed: 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419
         });
@@ -44,13 +43,15 @@ contract HelperConfig is Script {
     }
 
     function getOrCreateAnvilEthConfig() public returns (NetworkConfig memory) {
-      
-        if (activeNetworkConfig.priceFeed != address (0)) {
+        if (activeNetworkConfig.priceFeed != address(0)) {
             return activeNetworkConfig;
         }
-      
+
         vm.startBroadcast();
-        MockV3Aggregator mockPriceFeed = new MockV3Aggregator(DECIMALS, INITIAL_PRICE);
+        MockV3Aggregator mockPriceFeed = new MockV3Aggregator(
+            DECIMALS,
+            INITIAL_PRICE
+        );
         vm.stopBroadcast();
         NetworkConfig memory anvilConfig = NetworkConfig({
             priceFeed: address(mockPriceFeed)
